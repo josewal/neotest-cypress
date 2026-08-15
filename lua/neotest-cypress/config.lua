@@ -4,6 +4,7 @@ local M = {}
 M.defaults = {
   cypress_config_path = "cypress.config.ts",
   cypress_cmd = "npx cypress",
+  cypress_pre_15 = false,
   args = { "--headless" },
   -- Include patterns for test files
   include = {
