@@ -139,8 +139,8 @@ function M.discover_positions(file_path)
   -- Use default position_id (path::parent1::parent2::name format)
 ---@diagnostic disable-next-line: missing-fields
   local positions = lib.treesitter.parse_positions(file_path, query_content, {
-    nested_namespaces = true,
-    require_namespaces = true,
+    nested_tests = true,
+    require_namespaces = false,
   })
 
   if positions then
