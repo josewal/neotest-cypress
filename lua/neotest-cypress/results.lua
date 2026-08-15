@@ -109,18 +109,34 @@ local function extract_json_from_output(output)
     return nil
   end
 
-  -- Find the matching closing brace
+  -- Find the matching closing brace, respecting string literals
   local depth = 0
   local json_end = nil
+  local in_string = false
+  local escape_next = false
+
   for i = json_start, #output do
     local char = output:sub(i, i)
-    if char == '{' then
-      depth = depth + 1
-    elseif char == '}' then
-      depth = depth - 1
-      if depth == 0 then
-        json_end = i
-        break
+
+    if escape_next then
+      -- Skip this character since it was escaped (e.g., \")
+      escape_next = false
+    elseif char == '\\' and in_string then
+      -- Next character is escaped
+      escape_next = true
+    elseif char == '"' then
+      -- Toggle string state
+      in_string = not in_string
+    elseif not in_string then
+      -- Only count braces if we are NOT inside a string literal
+      if char == '{' then
+        depth = depth + 1
+      elseif char == '}' then
+        depth = depth - 1
+        if depth == 0 then
+          json_end = i
+          break
+        end
       end
     end
   end
