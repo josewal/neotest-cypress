@@ -176,6 +176,10 @@ function M.build_spec(args)
       results_file = results_file
     })
 
+    local expose_or_env = "expose"
+    if current_config.cypress_pre_15 then
+      expose_or_env = "env"
+    end
     local cypress_cmd
 
     -- Build appropriate command based on position type
@@ -191,7 +195,8 @@ function M.build_spec(args)
       -- Test or namespace: use grep to filter with JSON output redirected to file
       local grep_pattern = position.name
       cypress_cmd = string.format(
-        "npx --silent cypress run --env grep='%s',grepFilterSpecs=true,grepOmitFiltered=true --reporter json --config video=false --headless > %s",
+        "npx --silent cypress run --%s grep='%s',grepFilterSpecs=true,grepOmitFiltered=true --reporter json --config video=false --headless > %s",
+        expose_or_env,
         grep_pattern,
         util.shell_escape(results_file)
       )

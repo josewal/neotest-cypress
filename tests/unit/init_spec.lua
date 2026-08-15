@@ -41,10 +41,10 @@ describe("init adapter", function()
     -- File runs: should contain --spec, NOT grep
     local cmd_str = spec.command[3]
     assert.is_truthy(string.find(cmd_str, "--spec"))
-    assert.is_nil(string.find(cmd_str, "--env grep"))
+    assert.is_nil(string.find(cmd_str, "--expose grep"))
   end)
 
-  it("builds a run spec with grep only for a specific test", function()
+  it("builds a run spec with both --spec and grep for a specific test", function()
     local mock_tree = {
       data = function()
         return { 
@@ -62,7 +62,7 @@ describe("init adapter", function()
     assert.equals("-c", spec.command[2])
     -- Test runs: should contain grep, NOT --spec
     local cmd_str = spec.command[3]
-    assert.is_truthy(string.find(cmd_str, '--env grep="should pass"'))
+    assert.is_truthy(string.find(cmd_str, "--expose grep='should pass'"))
     assert.is_truthy(string.find(cmd_str, "grepFilterSpecs=true"))
     assert.is_nil(string.find(cmd_str, "--spec"))
   end)
@@ -81,7 +81,7 @@ describe("init adapter", function()
      local spec = adapter.build_spec({ tree = mock_tree })
      local cmd_str = spec.command[3]
      -- Namespace runs: should contain grep, NOT --spec
-     assert.is_truthy(string.find(cmd_str, '--env grep="basic test suite"'))
+     assert.is_truthy(string.find(cmd_str, "--expose grep='basic test suite'"))
      assert.is_truthy(string.find(cmd_str, "grepFilterSpecs=true"))
      assert.is_nil(string.find(cmd_str, "--spec"))
    end)
